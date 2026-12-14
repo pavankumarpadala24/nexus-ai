@@ -8,7 +8,9 @@ from fastmcp import Client
 from fastmcp.client.transports import StdioTransport
 
 
-def create_client() -> Client:
+def create_client(
+    server_module: str = "src.mcp_servers.enterprise_server"
+) -> Client:
     root = Path(__file__).resolve().parents[2]
 
     env = {
@@ -27,7 +29,7 @@ def create_client() -> Client:
         command=sys.executable,
         args=[
             "-m",
-            "src.mcp_servers.enterprise_server"
+            server_module
         ],
         cwd=str(root),
         env=env
