@@ -1,0 +1,18 @@
+GPU RESOURCE ALLOCATION POLICY
+
+Employees assigned to active engineering projects
+may request GPU workstations.
+
+GPU allocations require approval from an authorized
+manager in the employee's department.
+
+Assets must be available before allocation.
+
+GPU workstations costing more than INR 1000000
+require additional finance approval.
+
+Allocated assets cannot be assigned to another
+employee until they are released.
+
+Every allocation must have an associated service
+ticket and audit record.

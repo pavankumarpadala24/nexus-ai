@@ -1,0 +1,15 @@
+IT SERVICE MANAGEMENT POLICY
+
+Every resource request must create a service ticket.
+
+Tickets begin in pending status.
+
+A ticket may be approved or rejected by an
+authorized approver.
+
+Approved tickets may proceed to execution.
+
+Failed operations must be recorded and reviewed.
+
+Repeated execution of the same request must not
+create duplicate resource allocations.

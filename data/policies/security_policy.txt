@@ -1,0 +1,16 @@
+ENTERPRISE SECURITY POLICY
+
+Employees must authenticate before accessing
+enterprise systems.
+
+Employees may access their own service requests.
+
+Managers may approve requests within their
+assigned departments.
+
+Administrative actions require authorized roles.
+
+API credentials must not be stored in source code.
+
+All sensitive operations must be recorded in
+the enterprise audit log.
