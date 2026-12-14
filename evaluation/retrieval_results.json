@@ -1,0 +1,30 @@
+{
+  "dense": {
+    "questions": 6,
+    "mrr@3": 1.0,
+    "hit_rate@3": 1,
+    "hit_rate@1": 1,
+    "avg_latency_ms": 17.9
+  },
+  "bm25": {
+    "questions": 6,
+    "mrr@3": 0.8889,
+    "hit_rate@3": 1,
+    "hit_rate@1": 0.8333,
+    "avg_latency_ms": 3.21
+  },
+  "hybrid": {
+    "questions": 6,
+    "mrr@3": 0.9167,
+    "hit_rate@3": 1,
+    "hit_rate@1": 0.8333,
+    "avg_latency_ms": 16.38
+  },
+  "hybrid_reranked": {
+    "questions": 6,
+    "mrr@3": 1.0,
+    "hit_rate@3": 1,
+    "hit_rate@1": 1,
+    "avg_latency_ms": 39.67
+  }
+}
