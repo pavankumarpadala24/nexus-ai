@@ -1,0 +1,43 @@
+@prefix nx: <https://example.org/nexusai/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+nx:EnterpriseOntology a owl:Ontology .
+
+nx:Employee a owl:Class .
+
+nx:Manager a owl:Class ;
+    rdfs:subClassOf nx:Employee .
+
+nx:Department a owl:Class .
+
+nx:Project a owl:Class .
+
+nx:Asset a owl:Class .
+
+nx:belongsTo a owl:ObjectProperty ;
+    rdfs:domain nx:Employee ;
+    rdfs:range nx:Department .
+
+nx:ownedBy a owl:ObjectProperty ;
+    rdfs:domain nx:Project ;
+    rdfs:range nx:Department .
+
+nx:employeeRole a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+nx:assetStatus a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+nx:assetCost a owl:DatatypeProperty ;
+    rdfs:range xsd:decimal .
+
+nx:assetCategory a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+nx:projectPriority a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+nx:projectStatus a owl:DatatypeProperty ;
+    rdfs:range xsd:string .

@@ -1,0 +1,56 @@
+@prefix nx: <https://example.org/nexusai/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+nx:EmployeeShape a sh:NodeShape ;
+    sh:targetClass nx:Employee ;
+    sh:property [
+        sh:path nx:belongsTo ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class nx:Department
+    ] ;
+    sh:property [
+        sh:path nx:employeeRole ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ("employee" "manager" "admin")
+    ] ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1
+    ] .
+
+nx:ProjectShape a sh:NodeShape ;
+    sh:targetClass nx:Project ;
+    sh:property [
+        sh:path nx:ownedBy ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class nx:Department
+    ] ;
+    sh:property [
+        sh:path nx:projectPriority ;
+        sh:minCount 1 ;
+        sh:in ("low" "medium" "high")
+    ] .
+
+nx:AssetShape a sh:NodeShape ;
+    sh:targetClass nx:Asset ;
+    sh:property [
+        sh:path nx:assetCost ;
+        sh:minCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0
+    ] ;
+    sh:property [
+        sh:path nx:assetStatus ;
+        sh:minCount 1 ;
+        sh:in (
+            "available"
+            "reserved"
+            "allocated"
+            "maintenance"
+        )
+    ] .
