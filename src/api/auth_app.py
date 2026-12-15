@@ -56,3 +56,7 @@ def employee_profile(
         "department_id": employee["department_id"],
         "role": employee["role"]
     }
+
+from src.api.transaction_routes import router as transaction_router
+
+app.include_router(transaction_router)
