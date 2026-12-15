@@ -65,8 +65,20 @@ def approved_stages(cur, ticket_id):
     return {row['stage'] for row in cur.fetchall()}
 
 
-def create_request(actor_id, project_id, asset_id, description):
-    with get_connection() as conn, conn.cursor() as cur:
+from contextlib import contextmanager
+
+
+@contextmanager
+def transaction_connection(conn=None):
+    if conn is not None:
+        yield conn
+    else:
+        with get_connection() as own_connection:
+            yield own_connection
+
+
+def create_request(actor_id, project_id, asset_id, description, *, _conn=None):
+    with transaction_connection(_conn) as conn, conn.cursor() as cur:
         actor = get_actor(cur, actor_id)
         if actor['role'] not in ('employee', 'manager'):
             raise TransactionError("Request creation denied", 403)
@@ -90,12 +102,12 @@ def create_request(actor_id, project_id, asset_id, description):
                 'finance_required': asset['cost'] > FINANCE_THRESHOLD}
 
 
-def review_request(actor_id, ticket_id, stage, decision):
+def review_request(actor_id, ticket_id, stage, decision, *, _conn=None):
     if stage not in ('manager', 'finance'):
         raise TransactionError("Invalid approval stage", 400)
     if decision not in ('approved', 'rejected'):
         raise TransactionError("Invalid decision", 400)
-    with get_connection() as conn, conn.cursor() as cur:
+    with transaction_connection(_conn) as conn, conn.cursor() as cur:
         actor = get_actor(cur, actor_id)
         if actor['role'] != 'manager':
             raise TransactionError("Manager role required", 403)
@@ -135,8 +147,8 @@ def review_request(actor_id, ticket_id, stage, decision):
         return {'ticket_id': ticket_id, 'status': status}
 
 
-def allocate_gpu(actor_id, ticket_id):
-    with get_connection() as conn, conn.cursor() as cur:
+def allocate_gpu(actor_id, ticket_id, *, _conn=None):
+    with transaction_connection(_conn) as conn, conn.cursor() as cur:
         actor = get_actor(cur, actor_id)
         if actor['role'] != 'admin':
             raise TransactionError("Admin role required", 403)
