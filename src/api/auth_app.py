@@ -60,3 +60,11 @@ def employee_profile(
 from src.api.transaction_routes import router as transaction_router
 
 app.include_router(transaction_router)
+
+# Phase 13: request observability
+from src.observability.request_logging import (
+    RequestLoggingMiddleware, configure_request_logging
+)
+
+configure_request_logging()
+app.add_middleware(RequestLoggingMiddleware)
