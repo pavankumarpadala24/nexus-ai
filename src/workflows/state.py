@@ -11,3 +11,5 @@ class EnterpriseState(TypedDict, total=False):
     attempts: int
     trace: list[str]
     final_report: str
+    review_decision: str
+    review_status: str

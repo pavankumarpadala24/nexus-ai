@@ -45,7 +45,11 @@ def final_report(state):
     }
 
 
-def build_supervisor(specialists):
+def build_supervisor(
+    specialists,
+    checkpointer=None,
+    require_review=False
+):
 
     graph = StateGraph(EnterpriseState)
 
@@ -68,6 +72,20 @@ def build_supervisor(specialists):
         }
     )
 
-    graph.add_edge("report", END)
+    if require_review:
 
-    return graph.compile()
+        if checkpointer is None:
+            raise ValueError(
+                "Human review requires a checkpointer"
+            )
+
+        from src.workflows.human_review import human_review
+
+        graph.add_node("human_review", human_review)
+        graph.add_edge("report", "human_review")
+        graph.add_edge("human_review", END)
+
+    else:
+        graph.add_edge("report", END)
+
+    return graph.compile(checkpointer=checkpointer)
