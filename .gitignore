@@ -13,3 +13,6 @@ htmlcov/
 
 # Generated data
 data/processed/
+
+# Local demo public-key mount (never store private keys here)
+.docker-demo/

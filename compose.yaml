@@ -1,0 +1,57 @@
+# Local synthetic demo only. No database port is published.
+x-app: &app
+  image: nexusai-local:dev
+  build:
+    context: .
+  environment:
+    DATABASE_URL: postgresql://nexus_demo:nexus-local-only@db:5432/nexus_demo
+    NEXUS_DOCKER_DEMO: "1"
+    JWT_ISSUER: urn:nexusai:dev
+    JWT_AUDIENCE: nexusai-api
+    JWT_PUBLIC_KEY_FILE: /run/nexus/public.pem
+    HF_HUB_DISABLE_TELEMETRY: "1"
+  volumes:
+    - hf_cache:/home/nexus/.cache/huggingface
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: nexus_demo
+      POSTGRES_PASSWORD: nexus-local-only
+      POSTGRES_DB: nexus_demo
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nexus_demo -d nexus_demo"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  bootstrap:
+    <<: *app
+    command: ["python", "scripts/docker_bootstrap.py"]
+    depends_on:
+      db:
+        condition: service_healthy
+  api:
+    <<: *app
+    depends_on:
+      bootstrap:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:8080:8000"
+    volumes:
+      - hf_cache:/home/nexus/.cache/huggingface
+      - type: bind
+        source: ./.docker-demo/public.pem
+        target: /run/nexus/public.pem
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).close()"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+volumes:
+  pgdata:
+  hf_cache:
