@@ -55,3 +55,18 @@ The last confirmed pre-dashboard local run passed 114 tests in 18.74 seconds. Da
 ## Security and limitations
 
 Local development only. Do not publish private keys, tokens or `.env` files. Demo identity issuance is not production OAuth/OIDC. The verifier is not a formal authorization mechanism. Live LLM tool reliability, deployment, and hosted CI require separate verification. No claim of production readiness is made.
+
+## Application Screenshots
+
+### Enterprise Dashboard
+
+![NexusAI Dashboard](docs/screenshots/dashboard.png)
+
+### Completed GPU Allocation
+
+![Completed Request](docs/screenshots/completed-request.png)
+
+### Transaction Audit History
+
+![Audit History](docs/screenshots/audit-history.png)
+
